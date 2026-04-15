@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Sign in</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root{
+			--bg: #F4F7F6;
+			--card: #ffffff;
+			--muted: #6b7280;
+			--border: #e6ece9;
+			--accent: #111827;
+			--radius: 12px;
+		}
+		*{box-sizing:border-box}
+		html,body{height:100%}
+		body{
+			margin:0;
+			font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+			background:var(--bg);
+			color:#0f1720;
+			-webkit-font-smoothing:antialiased;
+			-moz-osx-font-smoothing:grayscale;
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			padding:24px;
+		}
+		.container{
+			width:100%;
+			max-width:420px;
+			background:var(--card);
+			border-radius:var(--radius);
+			box-shadow:0 8px 20px rgba(15,23,42,0.06);
+			padding:32px;
+			display:flex;
+			flex-direction:column;
+			gap:18px;
+		}
+		.header{display:flex;flex-direction:column;gap:4px}
+		.title{font-size:1.25rem;font-weight:600;margin:0}
+		.subtitle{color:var(--muted);font-size:0.95rem;margin:0}
+		form{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+		.field{display:flex;flex-direction:column;gap:8px}
+		label{font-size:0.9rem;color:#111827}
+		input[type="email"],input[type="password"]{
+			appearance:none;
+			border:1px solid var(--border);
+			background:transparent;
+			padding:12px 14px;
+			border-radius:8px;
+			font-size:1rem;
+			transition:border-color .18s ease, box-shadow .18s ease;
+			outline: none;
+		}
+		input::placeholder{color:#9ca3af}
+		input:focus{
+			border-color:var(--accent);
+			box-shadow:0 6px 18px rgba(17,24,39,0.06);
+		}
+		.actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
+		.forgot{font-size:0.9rem;color:var(--muted);text-decoration:none}
+		.forgot:hover{color:var(--accent);text-decoration:underline}
+		button[type="submit"]{
+			margin-top:6px;
+			background:#000;
+			color:#fff;
+			border:none;
+			padding:13px 16px;
+			border-radius:10px;
+			font-weight:600;
+			font-size:1rem;
+			cursor:pointer;
+			width:100%;
+			transition:transform .02s ease, box-shadow .08s ease;
+		}
+		button[type="submit"]:hover{transform:translateY(-1px)}
+		@media (max-width:420px){.container{padding:24px;margin:0 8px}}
+		.sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+	</style>
+</head>
+<body>
+	<main class="container" role="main" aria-labelledby="signin-title">
+		<header class="header">
+			<h1 id="signin-title" class="title">Sign in</h1>
+			<p class="subtitle">Welcome back — please sign in to your account</p>
+		</header>
+		<form action="#" method="post" novalidate>
+			<div class="field">
+				<label for="email">Email</label>
+				<input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+			</div>
+			<div class="field">
+				<label for="password">Password</label>
+				<input id="password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+			</div>
+			<div class="actions">
+				<div></div>
+				<a class="forgot" href="#" aria-label="Forgot password">Forgot password?</a>
+			</div>
+			<button type="submit">Sign in</button>
+		</form>
+	</main>
+</body>
+</html>
